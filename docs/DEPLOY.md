@@ -1,10 +1,9 @@
 # Deploy
 
-The repository is `github.com/xo/rline-site`. On 2026-12-11 it holds the
-site, and GitHub Pages is on for it with the custom domain `rline.xoxo.sh`.
-Pages still uses the "Deploy from a branch" source, so it serves the files of
-`main` as they are, and not the built site. Another session sets up the
-hosting, the DNS and TLS. This file says what the site expects from them.
+The repository is `github.com/xo/rline-site`. Since 2026-12-11, GitHub Pages
+builds it from GitHub Actions, with the custom domain `rline.xoxo.sh`, and
+the DNS of `rline.xoxo.sh` points at GitHub Pages. Another session set up the
+DNS. This file says what the site expects from the host.
 
 ## The build
 
@@ -29,17 +28,15 @@ for every push and pull request. On `main`, it then publishes `dist/` to
 GitHub Pages, when the variable `PAGES_ENABLED` of the repository is `true`.
 `public/CNAME` holds `rline.xoxo.sh`.
 
-The steps that are left, in order:
+These steps are done:
 
-1. Change the source of GitHub Pages to "GitHub Actions".
-2. Point `rline.xoxo.sh` at GitHub Pages with a CNAME record. Turn on
-   "Enforce HTTPS" when the certificate is ready.
-3. Set the variable `PAGES_ENABLED` of the repository to `true`.
-4. Open `https://rline.xoxo.sh/` and `https://rline.xoxo.sh/robots.txt`.
+1. The source of GitHub Pages is "GitHub Actions".
+2. `rline.xoxo.sh` points at GitHub Pages with a CNAME record.
+3. The variable `PAGES_ENABLED` of the repository is `true`.
 
-The file `CNAME` in the root of the repository was made with the repository,
-for the "Deploy from a branch" source. A deploy from GitHub Actions does not
-read it. Delete it after step 1.
+One step is left. Turn on "Enforce HTTPS" in the settings of GitHub Pages
+when GitHub has issued the certificate for `rline.xoxo.sh`. Then open
+`https://rline.xoxo.sh/` and `https://rline.xoxo.sh/robots.txt`.
 
 ## What the host must serve
 

@@ -10,8 +10,8 @@
 
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { markdownToMdast } from "satteri";
 
@@ -96,7 +96,10 @@ export function write() {
     env: { ...process.env, GOWORK: "off" },
     maxBuffer: 64 << 20,
   });
-  writeFileSync(fileURLToPath(new URL(outFile, root)), out);
+  // git ignores src/data/generated/, so a fresh clone does not have it.
+  const file = fileURLToPath(new URL(outFile, root));
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, out);
   cache = undefined;
   return Object.keys(JSON.parse(String(out)).blocks).length;
 }

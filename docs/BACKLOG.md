@@ -21,10 +21,10 @@ rline. A reference to an item of rline names the repository.
 
 ## W1. Publish the site at rline.xoxo.sh
 
-The repository exists. Another session sets up the hosting. See
-[DEPLOY.md](DEPLOY.md). `.github/workflows/site.yml` publishes `dist/` from
-`main` once the variable `PAGES_ENABLED` is `true`. `public/CNAME` holds
-`rline.xoxo.sh`.
+The repository exists, and GitHub Pages builds it from GitHub Actions.
+`.github/workflows/site.yml` publishes `dist/` from `main`, because the
+variable `PAGES_ENABLED` is `true`. `public/CNAME` holds `rline.xoxo.sh`.
+What is left, "Enforce HTTPS", is in [DEPLOY.md](DEPLOY.md).
 
 ## W2. Do the steps of the launch
 
