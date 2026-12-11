@@ -1,0 +1,17 @@
+{
+    "title": "The keys of vi",
+    "cols": 80,
+    "rows": 12,
+    "steps": [
+        "types `keymaps -vi`, then presses Enter",
+        "types `hello world`",
+        "presses Escape",
+        "types `b`",
+        "types `cw`",
+        "types `there`",
+        "presses Ctrl-X, then types `u`",
+        "presses Enter",
+        "presses Ctrl-D"
+    ],
+    "screen": "$ keymaps -vi\n(ins)> HELLO THERE\nread: HELLO THERE\n(ins)>\n$"
+}

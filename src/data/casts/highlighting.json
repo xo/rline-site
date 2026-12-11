@@ -1,0 +1,14 @@
+{
+    "title": "Syntax highlighting",
+    "cols": 80,
+    "rows": 12,
+    "steps": [
+        "types `highlighting`, then presses Enter",
+        "types `set name \"Ada Lovelace\" 36 # the first user`",
+        "presses Enter",
+        "types `get name`",
+        "presses Enter",
+        "presses Ctrl-D"
+    ],
+    "screen": "$ highlighting\n> set name \"Ada Lovelace\" 36 # the first user\nread: set name \"Ada Lovelace\" 36 # the first user\n> get name\nread: get name\n>\n$"
+}

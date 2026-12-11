@@ -1,0 +1,20 @@
+# The page guides/syntax-highlighting. The program of examples/highlighting
+# colors each word as it is typed.
+title: Syntax highlighting
+size: 80x12
+programs: [highlighting]
+steps:
+  - type: highlighting
+  - wait: "> "
+  - sleep: 500ms
+  - keys: 'set name "Ada Lovelace" 36 # the first user'
+  - sleep: 1.5s
+  - keys: "\r"
+  - wait: "> "
+  - keys: "get name"
+  - sleep: 1s
+  - keys: "\r"
+  - wait: "> "
+  - sleep: 1s
+  - keys: "\x04"
+  - wait: "$ "

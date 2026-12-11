@@ -1,0 +1,14 @@
+# The page guides/markup. The program of examples/markup writes text in
+# styles and colors, and a line with brackets as plain text.
+title: Colored output with markup
+size: 80x12
+programs: [markup]
+steps:
+  - type: markup
+  - wait: "> "
+  - sleep: 800ms
+  - type: "[red] stays as it was typed"
+  - wait: "> "
+  - sleep: 1.5s
+  - keys: "\x04"
+  - wait: "$ "

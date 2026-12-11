@@ -1,0 +1,16 @@
+{
+    "title": "Input over several rows",
+    "cols": 80,
+    "rows": 12,
+    "steps": [
+        "types `multiline`, then presses Enter",
+        "types `[apple, banana,`, then presses Enter",
+        "types `cherry,`, then presses Enter",
+        "types `grape]`",
+        "presses Enter",
+        "presses Up",
+        "presses Ctrl-C",
+        "presses Ctrl-D"
+    ],
+    "screen": "$ multiline\n> [apple, banana,\n. cherry,\n. grape]\nread 3 rows: [apple, banana, cherry, grape]\n> [apple, banana,\n. cherry,\n. grape]^C\n>\n$"
+}

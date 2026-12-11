@@ -1,0 +1,26 @@
+# The page guides/hints. The hint is the rest of the only command that fits,
+# in grey, with its help below the line. Right takes it.
+title: Hints
+size: 80x12
+programs: [hints]
+steps:
+  - type: hints
+  - wait: "> "
+  - sleep: 500ms
+  - keys: "con"
+  - sleep: 1.5s
+  - keys: "\x1b[C"
+  - sleep: 800ms
+  - keys: "\r"
+  - wait: "> "
+  - keys: "d"
+  - sleep: 1s
+  - keys: "es"
+  - sleep: 1.5s
+  - keys: "\x1b[C"
+  - sleep: 800ms
+  - keys: " users\r"
+  - wait: "> "
+  - sleep: 800ms
+  - type: quit
+  - wait: "$ "

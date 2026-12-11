@@ -1,0 +1,111 @@
+---
+// The head of each page: Starlight's, with the tags that D11 asks for. It
+// adds the image of a link preview, the link to the Markdown twin of the
+// page, and the JSON-LD of the page, and it loads src/scripts/boot.ts, which
+// loads the player or the demo only on a page that has one.
+import {
+  description as siteDescription,
+  modulePath,
+  pkgURL,
+  repoURL,
+  rlineVersion,
+} from "../lib/site.mjs";
+import { groups, inGroup, pagePath, twinPath } from "../lib/twins";
+
+const route = Astro.locals.starlightRoute;
+const { entry } = route;
+const site = Astro.site ?? new URL("https://rline.xoxo.sh/");
+// The id of the page, from its address: index for the home page, and
+// start/install for /start/install/. It names the twin of the page.
+const id = Astro.url.pathname.replace(/^\/|\/$/g, "") || "index";
+const isHome = id === "index";
+const is404 = id === "404" || entry.id === "404";
+const url = new URL(Astro.url.pathname, site).href;
+const titleTag = route.head.find((h) => h.tag === "title")?.content ?? entry.data.title;
+const description = entry.data.description ?? siteDescription;
+
+// The tags of Starlight, with the title of the page in og:title, and the
+// home page as a website in og:type. Every other page is an article.
+const head = route.head.map((h) => {
+  if (h.tag !== "meta") return h;
+  if (h.attrs?.property === "og:title") return { ...h, attrs: { ...h.attrs, content: titleTag } };
+  if (h.attrs?.property === "og:type" && isHome) {
+    return { ...h, attrs: { ...h.attrs, content: "website" } };
+  }
+  return h;
+});
+
+const image = new URL("/og.png", site).href;
+const imageAlt =
+  "The word rline, the line Pure-Go readline, and a terminal that runs the SQL example of rline.";
+
+const ld: object[] = [];
+if (isHome) {
+  ld.push({
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    name: "rline",
+    description: siteDescription,
+    url: site.href,
+    codeRepository: repoURL,
+    programmingLanguage: "Go",
+    license: "https://opensource.org/licenses/MIT",
+    version: rlineVersion,
+    identifier: modulePath,
+    sameAs: [repoURL, pkgURL],
+  });
+} else if (!is404) {
+  if (inGroup({ id }, "guides") || inGroup({ id }, "migrate")) {
+    ld.push({
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      headline: entry.data.title,
+      description,
+      url,
+      inLanguage: "en",
+      about: { "@type": "SoftwareSourceCode", name: "rline", codeRepository: repoURL },
+    });
+  }
+  const group = groups.find(([, dir]) => inGroup({ id }, dir));
+  if (group !== undefined) {
+    ld.push({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "rline", item: site.href },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: entry.data.title,
+          item: new URL(pagePath(id), site).href,
+        },
+      ],
+    });
+  }
+}
+// JSON in a script element must not hold "</", which would end the element.
+const json = (o: object) => JSON.stringify(o).replaceAll("</", "<\\/");
+---
+
+{head.map(({ tag: Tag, attrs, content }) => (
+  <Tag {...attrs} set:html={content} />
+))}
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:alt" content={imageAlt} />
+<meta name="twitter:title" content={titleTag} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+<meta name="twitter:image:alt" content={imageAlt} />
+{!is404 && (
+  <link rel="alternate" type="text/markdown" href={twinPath(id)} title="This page as Markdown" />
+)}
+{ld.map((o) => (
+  <script type="application/ld+json" set:html={json(o)} />
+))}
+
+<script>
+  import "../scripts/boot.ts";
+</script>

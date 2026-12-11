@@ -1,0 +1,17 @@
+{
+    "title": "The completion menu",
+    "cols": 80,
+    "rows": 14,
+    "steps": [
+        "types `completion -menu`, then presses Enter",
+        "types `a`, then presses Tab",
+        "presses Down",
+        "presses Enter",
+        "presses Enter",
+        "types `bl`, then presses Tab",
+        "presses 2, to take the second entry",
+        "presses Enter",
+        "presses Ctrl-D"
+    ],
+    "screen": "$ completion -menu\n> apple\nread: apple\n> blackberry\nread: blackberry\n>\n$"
+}

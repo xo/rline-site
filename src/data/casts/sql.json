@@ -1,0 +1,22 @@
+{
+    "title": "The SQL example of rline",
+    "cols": 80,
+    "rows": 20,
+    "steps": [
+        "types `sql`, then presses Enter",
+        "types `sel`, then presses Tab",
+        "types `name, count(*) fr`, then presses Tab",
+        "types `users`, then presses Enter",
+        "types `where active = true and age > 21 gr`, then presses Tab",
+        "types `by name;`",
+        "presses Enter",
+        "types `c`, then presses Tab",
+        "presses Down, then presses Down",
+        "presses Enter",
+        "types `(price as numeric) -- a comment`",
+        "presses Enter",
+        "types `from items;`, then presses Enter",
+        "types `\\q`, then presses Enter"
+    ],
+    "screen": "$ sql\nrline SQL example. A statement ends at a semicolon. \\q leaves.\nsql> select name, count(*) from users\n...> where active = true and age > 21 group by name;\nran 2 row(s): select name, count(*) from users where active = true and age > 21\ngroup by name;\nsql> cast (price as numeric) -- a comment\n...> from items;\nran 2 row(s): cast (price as numeric) -- a comment from items;\nsql> \\q\n$"
+}

@@ -1,0 +1,37 @@
+# The page guides/history. The program of examples/recall keeps its history
+# in history.txt. Up brings a line back, the line "history" lists the
+# entries, and the second run finds a line of the first with Ctrl-R.
+title: History in a file
+size: 80x20
+programs: [recall]
+steps:
+  - type: recall -file history.txt
+  - wait: "> "
+  - type: open the door
+  - wait: "> "
+  - type: close the window
+  - wait: "> "
+  - sleep: 500ms
+  - keys: "\x1b[A"
+  - sleep: 600ms
+  - keys: "\x1b[A"
+  - sleep: 800ms
+  - keys: "\r"
+  - wait: "> "
+  - type: history
+  - wait: "> "
+  - sleep: 1.5s
+  - keys: "\x04"
+  - wait: "$ "
+  - type: recall -file history.txt
+  - wait: "> "
+  - sleep: 500ms
+  - keys: "\x12"
+  - sleep: 400ms
+  - keys: "win"
+  - sleep: 1.5s
+  - keys: "\r"
+  - wait: "> "
+  - sleep: 1.5s
+  - keys: "\x04"
+  - wait: "$ "

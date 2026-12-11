@@ -1,0 +1,31 @@
+# The page guides/keymaps. With -vi, the keys are those of vi, and the
+# prompt shows the mode, which the inputrc lines of the program turn on.
+# Escape goes to command mode, b moves back a word, and cw changes it.
+# Ctrl-X u runs upcase-line, the command of the program.
+title: The keys of vi
+size: 80x12
+programs: [keymaps]
+files:
+  .inputrc: |
+    set bell-style none
+steps:
+  - type: keymaps -vi
+  - wait: "> "
+  - sleep: 500ms
+  - keys: "hello world"
+  - sleep: 600ms
+  - keys: "\x1b"
+  - sleep: 800ms
+  - keys: "b"
+  - sleep: 600ms
+  - keys: "cw"
+  - sleep: 600ms
+  - keys: "there"
+  - sleep: 800ms
+  - keys: "\x18u"
+  - sleep: 1s
+  - keys: "\r"
+  - wait: "> "
+  - sleep: 1s
+  - keys: "\x04"
+  - wait: "$ "

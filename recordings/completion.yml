@@ -1,0 +1,27 @@
+# The page guides/completion. Tab completes as GNU readline does: the first
+# Tab fills in what the names share, and the second lists them.
+title: Tab completion
+size: 80x14
+programs: [completion]
+steps:
+  - type: completion
+  - wait: "> "
+  - sleep: 500ms
+  - keys: "b\t"
+  - sleep: 800ms
+  - keys: "\t"
+  - sleep: 1.5s
+  - keys: "lu\t"
+  - sleep: 1s
+  - keys: "\r"
+  - wait: "> "
+  - sleep: 500ms
+  - keys: "gr\t"
+  - sleep: 800ms
+  - keys: "\t"
+  - sleep: 1.5s
+  - keys: "\x03"
+  - wait: "> "
+  - sleep: 500ms
+  - keys: "\x04"
+  - wait: "$ "

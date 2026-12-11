@@ -1,0 +1,25 @@
+# The page guides/multiline. Enter starts a new row while a bracket is open,
+# and the rows are one line. Up brings the whole line back.
+title: Input over several rows
+size: 80x12
+programs: [multiline]
+steps:
+  - type: multiline
+  - wait: "> "
+  - sleep: 500ms
+  - type: "[apple, banana,"
+  - wait: ". "
+  - type: "cherry,"
+  - wait: ". "
+  - keys: "grape]"
+  - sleep: 800ms
+  - keys: "\r"
+  - wait: "> "
+  - sleep: 1s
+  - keys: "\x1b[A"
+  - sleep: 1.5s
+  - keys: "\x03"
+  - wait: "> "
+  - sleep: 500ms
+  - keys: "\x04"
+  - wait: "$ "

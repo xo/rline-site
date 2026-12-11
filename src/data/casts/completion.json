@@ -1,0 +1,17 @@
+{
+    "title": "Tab completion",
+    "cols": 80,
+    "rows": 14,
+    "steps": [
+        "types `completion`, then presses Enter",
+        "types `b`, then presses Tab",
+        "presses Tab",
+        "types `lu`, then presses Tab",
+        "presses Enter",
+        "types `gr`, then presses Tab",
+        "presses Tab",
+        "presses Ctrl-C",
+        "presses Ctrl-D"
+    ],
+    "screen": "$ completion\n> b\nbanana      blackberry  blueberry\n> blueberry\nread: blueberry\n> grape^C\n>\n$"
+}

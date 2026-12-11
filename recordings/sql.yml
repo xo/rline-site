@@ -1,0 +1,38 @@
+# The home page. The SQL example of examples/sql: Tab completes a word, a
+# statement goes over two rows, the colors change as each word is typed, and
+# Tab opens the numbered menu when several words fit.
+title: The SQL example of rline
+size: 80x20
+programs: [sql]
+steps:
+  - type: sql
+  - wait: "sql> "
+  - sleep: 1s
+  - keys: "sel\t"
+  - sleep: 600ms
+  - keys: "name, count(*) fr\t"
+  - sleep: 600ms
+  - type: users
+  - wait: "...> "
+  - keys: "where active = true and age > 21 gr\t"
+  - sleep: 500ms
+  - keys: "by name;"
+  - sleep: 1s
+  - keys: "\r"
+  - wait: "sql> "
+  - sleep: 1.5s
+  - keys: "c\t"
+  - sleep: 2s
+  - keys: "\x1b[B\x1b[B"
+  - sleep: 1s
+  - keys: "\r"
+  - sleep: 1s
+  - keys: "(price as numeric) -- a comment"
+  - sleep: 1s
+  - keys: "\r"
+  - wait: "...> "
+  - type: from items;
+  - wait: "sql> "
+  - sleep: 1.5s
+  - type: \q
+  - wait: "$ "

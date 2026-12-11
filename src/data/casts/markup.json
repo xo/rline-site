@@ -1,0 +1,11 @@
+{
+    "title": "Colored output with markup",
+    "cols": 80,
+    "rows": 12,
+    "steps": [
+        "types `markup`, then presses Enter",
+        "types `[red] stays as it was typed`, then presses Enter",
+        "presses Ctrl-D"
+    ],
+    "screen": "$ markup\nbold, italic, underline and reverse\nred, green, orange and  a background\na style of the program\nplain text keeps [brackets]\n> [red] stays as it was typed\nread: [red] stays as it was typed\n>\n$"
+}

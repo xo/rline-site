@@ -1,0 +1,15 @@
+{
+    "title": "The first program",
+    "cols": 80,
+    "rows": 12,
+    "steps": [
+        "types `hello`, then presses Enter",
+        "types `hello, world`, then presses Enter",
+        "types `rline reads a line`",
+        "presses Ctrl-A",
+        "types `now `",
+        "presses Enter",
+        "presses Ctrl-D"
+    ],
+    "screen": "$ hello\n> hello, world\nread: hello, world\n> now rline reads a line\nread: now rline reads a line\n>\n$"
+}

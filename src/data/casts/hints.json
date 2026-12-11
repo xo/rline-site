@@ -1,0 +1,17 @@
+{
+    "title": "Hints",
+    "cols": 80,
+    "rows": 12,
+    "steps": [
+        "types `hints`, then presses Enter",
+        "types `con`",
+        "presses Right",
+        "presses Enter",
+        "types `d`",
+        "types `es`",
+        "presses Right",
+        "types ` users`, then presses Enter",
+        "types `quit`, then presses Enter"
+    ],
+    "screen": "$ hints\n> connect\nread: connect\n> describe users\nread: describe users\n> quit\n$"
+}

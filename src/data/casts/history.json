@@ -1,0 +1,21 @@
+{
+    "title": "History in a file",
+    "cols": 80,
+    "rows": 20,
+    "steps": [
+        "types `recall -file history.txt`, then presses Enter",
+        "types `open the door`, then presses Enter",
+        "types `close the window`, then presses Enter",
+        "presses Up",
+        "presses Up",
+        "presses Enter",
+        "types `history`, then presses Enter",
+        "presses Ctrl-D",
+        "types `recall -file history.txt`, then presses Enter",
+        "presses Ctrl-R",
+        "types `win`",
+        "presses Enter",
+        "presses Ctrl-D"
+    ],
+    "screen": "$ recall -file history.txt\n> open the door\nread: open the door\n> close the window\nread: close the window\n> open the door\nread: open the door\n> history\n  1  close the window\n  2  open the door\n  3  history\n>\n$ recall -file history.txt\n> close the window\nread: close the window\n>\n$"
+}

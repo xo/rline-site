@@ -1,0 +1,28 @@
+# The page guides/completion. With -menu, Tab opens a numbered menu. Down
+# moves in it, Enter takes an entry, and so does a digit.
+title: The completion menu
+size: 80x14
+programs: [completion]
+steps:
+  - type: completion -menu
+  - wait: "> "
+  - sleep: 500ms
+  - keys: "a\t"
+  - sleep: 1.5s
+  - keys: "\x1b[B"
+  - sleep: 800ms
+  - keys: "\r"
+  - sleep: 800ms
+  - keys: "\r"
+  - wait: "> "
+  - sleep: 500ms
+  - keys: "bl\t"
+  - sleep: 1.5s
+  - keys: "2"
+    say: "presses 2, to take the second entry"
+  - sleep: 800ms
+  - keys: "\r"
+  - wait: "> "
+  - sleep: 800ms
+  - keys: "\x04"
+  - wait: "$ "

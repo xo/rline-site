@@ -1,0 +1,25 @@
+# The page start/first-program. The program of examples/hello reads two
+# lines and prints them back. Ctrl-A goes to the start of the line, and
+# Ctrl-D ends the input.
+title: The first program
+size: 80x12
+programs: [hello]
+steps:
+  - type: hello
+  - wait: "> "
+  - sleep: 800ms
+  - type: hello, world
+  - wait: "> "
+  - sleep: 800ms
+  - keys: "rline reads a line"
+  - sleep: 500ms
+  - keys: "\x01"
+  - sleep: 500ms
+  - keys: "now "
+  - sleep: 800ms
+  - keys: "\r"
+  - wait: "> "
+  - sleep: 800ms
+  - keys: "\x04"
+  - wait: "$ "
+  - sleep: 1s
