@@ -18,7 +18,6 @@
 package main
 
 import (
-	"bytes"
 	"errors"
 	"fmt"
 	"io"
@@ -55,6 +54,8 @@ func run(t *terminal) error {
 		// The terminal of the page, in the place of standard input and
 		// output.
 		rline.WithTerminal(t),
+		// The bell and the errors of rline go to the page too.
+		rline.WithStderr(t),
 		rline.WithPrompt("sql> ", "...> "),
 		rline.WithHighlighter(rline.HighlighterFunc(highlight)),
 		rline.WithCompleter(rline.CompleterFunc(complete)),
@@ -176,20 +177,11 @@ func (t *terminal) Read(p []byte) (int, error) {
 	}
 }
 
-// Write gives the page what rline draws. rline writes a newline as LF
-// alone, and leaves it to the terminal to go back to the start of the row,
-// as the ONLCR flag of a terminal on Unix does. The terminal of the page
-// does not, so Write puts a CR before each LF that has none.
+// Write gives the page what rline draws. rline writes CR LF where it writes
+// a newline, so Write gives the page the bytes as they are.
 func (t *terminal) Write(p []byte) (int, error) {
-	out := make([]byte, 0, len(p)+bytes.Count(p, []byte{'\n'}))
-	for i, c := range p {
-		if c == '\n' && (i == 0 || p[i-1] != '\r') {
-			out = append(out, '\r')
-		}
-		out = append(out, c)
-	}
-	b := js.Global().Get("Uint8Array").New(len(out))
-	js.CopyBytesToJS(b, out)
+	b := js.Global().Get("Uint8Array").New(len(p))
+	js.CopyBytesToJS(b, p)
 	t.write.Invoke(b)
 	return len(p), nil
 }

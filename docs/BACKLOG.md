@@ -31,28 +31,24 @@ variable `PAGES_ENABLED` is `true`. `public/CNAME` holds `rline.xoxo.sh`.
 [LAUNCH.md](LAUNCH.md) lists the steps outside this repository, in order.
 Only the website field of rline is done.
 
-## W3. The Terminal of rline does not say who turns LF into CR LF
+## W3. The Terminal of rline does not say who turns LF into CR LF: Done
 
-Found while the live demo was written. rline writes a newline as LF alone,
-and a terminal on Unix puts a CR before it with its flag `ONLCR`. A
-`Terminal` of `WithTerminal` has no driver, so each line after a newline
-started in the column where the line before it ended. `examples/web/main.go`
-puts the CR in its `Write`. The `convertEol` option of xterm.js does the same
-only for a string, and the demo writes bytes.
-
-This is a change to rline, which this repository does not make. Ask a
-maintainer of rline whether the documentation of `Terminal` and
-`WithTerminal` must say that the host turns LF into CR LF, or whether rline
-must write CR LF to a `Terminal`. Then change `examples/web` and the guide
-`src/content/docs/guides/web-page.md` to match.
+Found while the live demo was written. rline v0.18.0 wrote a newline as LF
+alone to a `Terminal` of `WithTerminal`, which has no driver to put a CR
+before it, and `examples/web/main.go` put the CR in its `Write`. rline
+v0.19.0 writes CR LF to a `Terminal` (its D152), released on 2026-12-11.
+`examples/web` now writes the bytes as they are, and gives `WithStderr` the
+`Terminal` too, so that the bell reaches the page (its D153). The guide
+`src/content/docs/guides/web-page.md` says so.
 
 ## W4. A recording of the Windows console
 
 The page `src/content/docs/guides/windows.md` has no recording. The recorder
 runs on Linux in a terminal of libghostty-vt, and cannot show `cmd.exe` or
 PowerShell. rline itself records the screen of a Windows console after each
-step on its main branch (its D135), which v0.18.0 does not have. When a
-release of rline has that, decide whether the site shows a picture of it.
+step (its D135), and v0.19.0 has that. A maintainer decides whether the
+site shows a picture of it. The README of rline v0.19.0 still says that
+Windows has no recorded sessions.
 
 ## W5. A smaller live demo
 
@@ -77,3 +73,13 @@ The pages, the editor and `AGENTS.md` name `github.com/xo/rline-site`, which
 did not exist when the draft was written. It exists since 2026-12-11. The
 check of links of the build does not follow a link to another host, so it
 did not catch this.
+
+## W8. Read the quality and compare pages again from rline v0.19.0
+
+Found when the site moved to rline v0.19.0 on 2026-12-12.
+`src/content/docs/project/quality.md` is written from three documents of
+rline v0.18.0, and the column of rline in
+`src/content/docs/compare/index.md` was read from v0.18.0. Both pages say
+so. `docs/TESTING.md` and `uitest/README.md` of rline changed in v0.19.0.
+Read the three documents and the API of v0.19.0, and change the two pages
+and the version that they name.

@@ -9,7 +9,7 @@ rline is the Go module `github.com/xo/rline`. It is pure Go: it uses no cgo and 
 
 ## What you need
 
-- Go 1.25 or later. The `go.mod` of rline v0.18.0 asks for Go 1.25.0.
+- Go 1.25 or later. The `go.mod` of rline v0.19.0 asks for Go 1.25.0.
 - A Go module for your program. If you do not have one, run `go mod init` with the path of your program.
 
 ## Add rline to your module
@@ -17,10 +17,10 @@ rline is the Go module `github.com/xo/rline`. It is pure Go: it uses no cgo and 
 Run this in the folder of your module:
 
 ```sh
-go get github.com/xo/rline@v0.18.0
+go get github.com/xo/rline@v0.19.0
 ```
 
-The pages of this site are tested with v0.18.0. A later release can add to the API, and the [release notes](https://github.com/xo/rline/releases) say what changed.
+The pages of this site are tested with v0.19.0. A later release can add to the API, and the [release notes](https://github.com/xo/rline/releases) say what changed.
 
 ## Read the API
 

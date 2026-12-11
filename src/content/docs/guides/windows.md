@@ -14,12 +14,12 @@ GOOS=windows GOARCH=amd64 go build -o hello.exe ./hello
 
 ## What works, and where
 
-The README of rline v0.18.0 says:
+The README of rline v0.19.0 says:
 
 - The editor works in `cmd.exe`, Windows PowerShell 5.1 and pwsh, under the classic console host.
 - rline is tested on Windows 11, and nothing older.
 - A person drove the editor by hand from a real console: typing, syntax highlighting, Backspace, statements over three and four rows, the completion menu, the arrow keys in and between rows, the password read, and leaving. Those runs found no fault.
-- The test suite passes there, except the recorded sessions, which v0.18.0 does not have on Windows.
+- The test suite passes there, except the recorded sessions, which the README says do not exist yet on Windows.
 
 The terminal test harness of rline also lists conhost and Windows Terminal, each with `cmd.exe` and PowerShell, and wezterm, in its matrix for Windows.
 

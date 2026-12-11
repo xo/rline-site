@@ -27,7 +27,7 @@ test("collect finds the code blocks of the pages and the programs", () => {
 
 test("codeHTML gives a program its colors, one line of HTML", () => {
   write();
-  const html = codeHTML("sh", "go get github.com/xo/rline@v0.18.0");
+  const html = codeHTML("sh", "go get github.com/xo/rline@v0.19.0");
   assert.ok(html, "highlight.json does not hold the install command");
   assert.ok(html.includes('<span style="color:#61afef">go</span>'));
   assert.ok(html.includes("rl-code--terminal"));

@@ -11,8 +11,8 @@ This page is for a coding agent, such as an assistant that writes Go, and for a 
 ## Facts
 
 - Module path: `github.com/xo/rline`
-- Version that the pages of this site are tested with: v0.18.0
-- Install: `go get github.com/xo/rline@v0.18.0`
+- Version that the pages of this site are tested with: v0.19.0
+- Install: `go get github.com/xo/rline@v0.19.0`
 - License: MIT
 - Go: 1.25 or later. No cgo.
 - API reference: [pkg.go.dev/github.com/xo/rline](https://pkg.go.dev/github.com/xo/rline)
@@ -28,7 +28,7 @@ This page is for a coding agent, such as an assistant that writes Go, and for a 
 - Write output through the `Prompt`, such as `fmt.Fprintln(p, ...)`, and not to `os.Stdout`. Otherwise the next prompt can draw over the output.
 - Text written to `p` is plain. Markup, such as `[b]bold[/b]`, goes through `p.Markup()`.
 - `WithPrompt` takes two strings: the marker of the first row and the marker of a continued row.
-- `ReadLine` writes the history file and returns no error for it. Call `p.HistoryErr()`.
+- `ReadLine` appends to the history file and returns no error for it. Call `p.HistoryErr()`. `p.SaveHistory` writes the whole file, and takes away the lines that other programs appended.
 - The completer gets the line up to the cursor, not the last word. `c.Add` replaces all of it. To replace the last word only, use `c.AddCandidate` with `DeleteBefore`.
 - A highlighter marks byte offsets, not columns or runes.
 - rline closes a bracket or a quote as it is typed. A `WithContinue` function that counts brackets needs `WithBraceInsertion(false)`.

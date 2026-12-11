@@ -6,7 +6,7 @@ sidebar:
   label: From chzyer/readline
 ---
 
-This page moves a small prompt from [chzyer/readline](https://github.com/chzyer/readline) v1.5.1 to rline v0.18.0. Both programs are in the repository of this site, and both compile. The prompt completes three commands, keeps a history file, gives up a line on Ctrl-C, and ends on Ctrl-D.
+This page moves a small prompt from [chzyer/readline](https://github.com/chzyer/readline) v1.5.1 to rline v0.19.0. Both programs are in the repository of this site, and both compile. The prompt completes three commands, keeps a history file, gives up a line on Ctrl-C, and ends on Ctrl-D.
 
 ## Before
 

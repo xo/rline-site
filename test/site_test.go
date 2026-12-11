@@ -182,8 +182,11 @@ func testDemo(t *testing.T, p *tab) {
 	if err := chromedp.Do(p.ctx, chromedp.KeyEvent("sel\tname from users\rwhere id = 1;\r")); err != nil {
 		t.Fatal(err)
 	}
+	// The output starts a row of its own. rline writes CR LF to a Terminal
+	// (rline D152), and without the CR it starts in the column where the
+	// row before it ended.
 	p.waitFor("the demo reads a statement over two rows", 10*time.Second,
-		`rlDemo.screen().includes("ran 2 row(s): select name from users where id = 1;")`)
+		`("\n" + rlDemo.screen()).includes("\nran 2 row(s): select name from users where id = 1;")`)
 	if err := chromedp.Do(p.ctx, chromedp.KeyEvent(kb.Escape), chromedp.KeyEvent(kb.Escape)); err != nil {
 		t.Fatal(err)
 	}

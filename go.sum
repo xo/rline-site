@@ -14,10 +14,10 @@ github.com/mattn/go-runewidth v0.0.31 h1:1oCV4ReTlosDBc6rYRw5cL8S/4y8iv5oRl4SJ5I
 github.com/mattn/go-runewidth v0.0.31/go.mod h1:3qAiGCV4Koz/yuveO58qUefmUTRm8r0IGEXZ9jeHp/8=
 github.com/peterh/liner v1.2.3 h1:JF4G03iaZjtPyJE7gdOk76/fvs4OObMJWQHwR3wphxE=
 github.com/peterh/liner v1.2.3/go.mod h1:IC6gIBWLzuPGXmiX/86/ieO9K+9ITsaE6SKm1XkU9uw=
-github.com/xo/inputrc v0.11.3 h1:B4Ae/id3LRWoF3KQpsX5CgMPM4KVQNJaZgO/iB6LWys=
-github.com/xo/inputrc v0.11.3/go.mod h1:DT5sknosn6ez9x2HVxa4XsEOPEGPKb9wO/FQvAgZZOs=
-github.com/xo/rline v0.18.0 h1:fmI8akZSf1IFknB3Z46ZXbl9z861lD/QlgAkH0CpaqE=
-github.com/xo/rline v0.18.0/go.mod h1:Oa7IRV9CbAgbsR+zKrLMY35qWg2qOXP+ZSmuTIGgQvE=
+github.com/xo/inputrc v0.11.6 h1:+NaC4ngwko3kCyopQHzqSQd/gdomAVqRtkeS9KyOu/Q=
+github.com/xo/inputrc v0.11.6/go.mod h1:DT5sknosn6ez9x2HVxa4XsEOPEGPKb9wO/FQvAgZZOs=
+github.com/xo/rline v0.19.0 h1:P1OzEANxEkzTQCqVTw/95a2HMztn1nVG8Ukmx1lP/rU=
+github.com/xo/rline v0.19.0/go.mod h1:sEOvupF71VVR3fGndTOqm301RQbX/0q7Leh+kYTQn/s=
 github.com/xo/terminfo v1.3.0 h1:KstyePbNW6UaLq9y12+544VK4aTP3Eku/sym3a9+UgQ=
 github.com/xo/terminfo v1.3.0/go.mod h1:lGzkSo8Fe7IRh/w+Gqz7n5mDog4FVXCj3gy/DYTBqio=
 go.mitchellh.com/libghostty v0.0.0-20261123035439-5bbe1d0d0990 h1:57SpZxDYJUkyNiNLLTMitUQ3mETo8dzYdDx/KTJao5c=

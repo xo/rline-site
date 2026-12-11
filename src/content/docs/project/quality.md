@@ -58,4 +58,4 @@ The README says that Linux, macOS and Windows are supported and tested, and that
 
 ## This site
 
-Every program on this site is a file in [examples/](https://github.com/xo/rline-site/tree/main/examples), built by a test against rline v0.18.0. Every recording was made by a program from a script, and a browser test plays each one and compares its last screen with its transcript.
+Every program on this site is a file in [examples/](https://github.com/xo/rline-site/tree/main/examples), built by a test against rline v0.19.0. Every recording was made by a program from a script, and a browser test plays each one and compares its last screen with its transcript.

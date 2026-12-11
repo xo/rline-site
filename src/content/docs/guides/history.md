@@ -20,13 +20,15 @@ Without a file, the history lasts as long as the program. It keeps 500 lines by 
 
 ## In a file
 
-`WithHistoryFile(path)` names the file. `New` reads it, and `ReadLine` writes it after each line. `ReadLine` cannot return an error for the file, because it has a line to return. So call `p.HistoryErr()` after `New` and after a line, to learn whether the last read or write of the file failed.
+`WithHistoryFile(path)` names the file. `New` reads it. After each line, `ReadLine` appends to the file the lines that went into the history since the last write, as bash's `history -a` does. It takes a lock first, the file `.NAME.lock` beside the history file, so two programs on one file keep the lines of both. A program does not read what other programs append until it calls `p.LoadHistory`, as bash does not. `ReadLine` cannot return an error for the file, because it has a line to return. So call `p.HistoryErr()` after `New` and after a line, to learn whether the last read or write of the file failed.
 
 ```sh
 go run ./recall -file history.txt
 ```
 
-`WithHistoryFileLimit` writes only the newest entries to the file, as `HISTFILESIZE` does in bash.
+`WithHistoryFileLimit` keeps only the newest entries in the file, as `HISTFILESIZE` does in bash. Without it, the file keeps as many entries as the history, as `HISTFILESIZE` is `HISTSIZE` by default. `p.SaveHistory` writes the history over the file, as `history -w` does, and so takes away what other programs appended.
+
+A new history file is 0600. On Windows, where the mode sets only the read-only attribute, a mode such as 0600 gets an access control list that allows only the user, SYSTEM and Administrators.
 
 ## Which lines go in
 
