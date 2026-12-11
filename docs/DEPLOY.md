@@ -33,10 +33,9 @@ These steps are done:
 1. The source of GitHub Pages is "GitHub Actions".
 2. `rline.xoxo.sh` points at GitHub Pages with a CNAME record.
 3. The variable `PAGES_ENABLED` of the repository is `true`.
-
-One step is left. Turn on "Enforce HTTPS" in the settings of GitHub Pages
-when GitHub has issued the certificate for `rline.xoxo.sh`. Then open
-`https://rline.xoxo.sh/` and `https://rline.xoxo.sh/robots.txt`.
+4. GitHub issued the certificate for `rline.xoxo.sh` on 2026-12-11, and
+   "Enforce HTTPS" is on. The certificate expires on 2027-03-11, and GitHub
+   renews it by itself.
 
 ## What the host must serve
 

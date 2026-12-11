@@ -1,16 +1,19 @@
 # Launch
 
 These steps happen outside this repository, after the site is served at
-`https://rline.xoxo.sh` (W1). None of them is done. Do them in this order,
+`https://rline.xoxo.sh` (W1). Only the website field of rline is done. Do them in this order,
 because each one needs the ones before it. Record the date of each step
 here when it is done.
 
 ## 1. The repository of rline
 
 1. In the settings of `github.com/xo/rline`, set the website field to
-   `https://rline.xoxo.sh`.
+   `https://rline.xoxo.sh`. Done on 2026-12-11.
 2. Set the topics: `go`, `golang`, `readline`, `terminal`, `cli`,
-   `line-editing`, `autocomplete`, `wasm`.
+   `line-editing`, `autocomplete`, `wasm`. On 2026-12-11 the repository
+   already has 20 topics, which is the most that GitHub allows, and all of
+   these but `line-editing` and `wasm` are among them. To add those two, a
+   maintainer must first remove two others.
 
 ## 2. Links from rline and usql
 

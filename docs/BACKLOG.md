@@ -19,17 +19,17 @@ that heading, as in `## W1. Publish the site: Done`. The statuses in use are
 These numbers are separate from the `W` numbers and the backlog items of
 rline. A reference to an item of rline names the repository.
 
-## W1. Publish the site at rline.xoxo.sh
+## W1. Publish the site at rline.xoxo.sh: Done
 
 The repository exists, and GitHub Pages builds it from GitHub Actions.
 `.github/workflows/site.yml` publishes `dist/` from `main`, because the
 variable `PAGES_ENABLED` is `true`. `public/CNAME` holds `rline.xoxo.sh`.
-What is left, "Enforce HTTPS", is in [DEPLOY.md](DEPLOY.md).
+"Enforce HTTPS" is on since 2026-12-11. See [DEPLOY.md](DEPLOY.md).
 
 ## W2. Do the steps of the launch
 
 [LAUNCH.md](LAUNCH.md) lists the steps outside this repository, in order.
-None of them is done.
+Only the website field of rline is done.
 
 ## W3. The Terminal of rline does not say who turns LF into CR LF
 
