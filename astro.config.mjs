@@ -27,7 +27,6 @@ export default defineConfig({
       description,
       favicon: "/favicon.svg",
       social: [{ icon: "github", label: "GitHub", href: "https://github.com/xo/rline" }],
-      editLink: { baseUrl: "https://github.com/xo/rline-site/edit/main/" },
       customCss: ["./src/styles/site.css"],
       // The code blocks have the colors of onedark, as the terminal of the
       // recordings does. transit colors Go and the shell with
