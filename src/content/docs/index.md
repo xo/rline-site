@@ -1,7 +1,11 @@
 ---
 title: rline
 description: "rline is a readline library for Go, in pure Go with no cgo. It gives a terminal prompt line editing, history, Tab completion, highlighting and hints."
-template: splash
+tableOfContents: false
+prev: false
+next:
+  link: /start/install/
+  label: Install rline
 head:
   - tag: title
     content: "Go readline library: rline"
