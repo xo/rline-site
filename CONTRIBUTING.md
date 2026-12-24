@@ -2,7 +2,7 @@
 
 ## Setup
 
-You need Node.js 22.23.4 or later, pnpm 12.23.0, and Go, the version that
+You need Node.js 22.23.4 or later, pnpm 12.30.1, and Go, the version that
 `go.mod` names. The build runs the Go module `highlight/`, which colors the
 code with transit (D8), and builds the live demo for WebAssembly (D13). The
 recordings also need CMake, Zig and a C compiler, because

@@ -14,7 +14,7 @@ in the browser at `/admin/`, which is [Sveltia CMS](https://sveltiacms.app).
 
 ## Run it
 
-You need Node.js 22.23.4 or later, pnpm 12.23.0 and Go. The build runs Go to
+You need Node.js 22.23.4 or later, pnpm 12.30.1 and Go. The build runs Go to
 color the code with transit and to build the live demo. The recordings also
 need CMake, Zig and a C compiler. The site uses pnpm only.
 
