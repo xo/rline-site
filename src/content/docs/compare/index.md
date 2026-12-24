@@ -5,7 +5,7 @@ description: "rline and seven other Go packages that read a line from a terminal
 
 Several Go packages read a line from a terminal. They are not all the same kind of thing, so this page puts each one in its kind first. The tables then say only what the documentation of each project says: its README, its package documentation on pkg.go.dev, and its license file. "Not documented" means that the documentation does not say, and not that the package cannot do it.
 
-Each project was read on 2026-12-11, at the version in the table. A later version can differ. If a fact here is wrong, [report it](/project/about/).
+Each project was read at the version in the table: rline on 2026-12-25, and the others on 2026-12-11. A later version can differ. If a fact here is wrong, [report it](/project/about/).
 
 ## The kinds
 
@@ -18,7 +18,7 @@ Each project was read on 2026-12-11, at the version in the table. A later versio
 
 | | rline | chzyer/readline | ergochat/readline | peterh/liner | reeflective/readline |
 | --- | --- | --- | --- | --- | --- |
-| Version read | v0.18.0 | v1.5.1 (2022-07-15) | v0.1.3 (2024-09-09) | v1.2.3 (2026-10-08) | v1.3.0 (2026-07-05) |
+| Version read | v0.19.0 | v1.5.1 (2022-07-15) | v0.1.3 (2024-09-09) | v1.2.3 (2026-10-08) | v1.3.0 (2026-07-05) |
 | License | MIT | MIT | MIT | X11 in the README, MIT on GitHub | Apache-2.0 in the license file, BSD-3 on a badge |
 | Ctrl-C | `ErrInterrupted` | `ErrInterrupt` | `ErrInterrupt`, with an empty line | `ErrPromptAborted`, after `SetCtrlCAborts(true)` | `ErrInterrupt` |
 | Ctrl-D on an empty line | `io.EOF` | `io.EOF` | not documented | `io.EOF` | `io.EOF` |

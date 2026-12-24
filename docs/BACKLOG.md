@@ -74,12 +74,13 @@ did not exist when the draft was written. It exists since 2026-12-11. The
 check of links of the build does not follow a link to another host, so it
 did not catch this.
 
-## W8. Read the quality and compare pages again from rline v0.19.0
+## W8. Read the quality and compare pages again from rline v0.19.0: Done
 
-Found when the site moved to rline v0.19.0 on 2026-12-12.
-`src/content/docs/project/quality.md` is written from three documents of
-rline v0.18.0, and the column of rline in
-`src/content/docs/compare/index.md` was read from v0.18.0. Both pages say
-so. `docs/TESTING.md` and `uitest/README.md` of rline changed in v0.19.0.
-Read the three documents and the API of v0.19.0, and change the two pages
-and the version that they name.
+Found when the site moved to rline v0.19.0 on 2026-12-12, and done on
+2026-12-25. `src/content/docs/project/quality.md` is written from the three
+documents of v0.19.0, and links to them at that tag. In
+`src/content/docs/compare/index.md`, only the version and the date of the
+column of rline changed. The README of v0.19.0 still says that Windows has no
+recorded sessions, and `docs/TESTING.md` of the same release describes them.
+The page gives both. The main branch of rline corrects the README, so when
+the site moves to the next release, change that paragraph.

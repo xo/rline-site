@@ -6,13 +6,13 @@ sidebar:
   label: How rline is tested
 ---
 
-This page says how rline is tested. It is written from three documents of rline v0.18.0: the section "How the port was checked" of the [README](https://github.com/xo/rline#how-the-port-was-checked), [docs/TESTING.md](https://github.com/xo/rline/blob/main/docs/TESTING.md) and [uitest/README.md](https://github.com/xo/rline/blob/main/uitest/README.md). It says only what they say.
+This page says how rline is tested. It is written from three documents of rline v0.19.0: the section "How the port was checked" of the [README](https://github.com/xo/rline/blob/v0.19.0/README.md#how-the-port-was-checked), [docs/TESTING.md](https://github.com/xo/rline/blob/v0.19.0/docs/TESTING.md) and [uitest/README.md](https://github.com/xo/rline/blob/v0.19.0/uitest/README.md). It says only what they say.
 
 rline is a port of [isocline](https://github.com/daanx/isocline), a line editor in C, and its commands follow GNU readline 8.3. So there are two references to check it against: the C of isocline, and readline.
 
 ## Against the C of isocline
 
-A probe program links the C code, calls it with a fixed corpus of inputs, and writes down what it returns. The Go port then answers the same corpus, and the two are compared. The README counts fifteen such corpora, with about 130000 recorded calls. docs/TESTING.md counts roughly 130,000 calls across 19 corpora. The folder `tools/` of rline holds the probe that made each one.
+A probe program links the C code, calls it with a fixed corpus of inputs, and writes down what it returns. The Go port then answers the same corpus, and the two are compared. The README counts fifteen such corpora, with about 130000 recorded calls. docs/TESTING.md counts roughly 130,000 calls across 19 corpora. The folder `tools/` of rline holds the probe that made each one. Every corpus of the C is recorded from one commit of isocline, which the file `internal/pin/isocline.commit` names.
 
 ## Against GNU readline
 
@@ -48,13 +48,19 @@ It also says what is not tested on purpose: pixels across machines, the C librar
 | --- | --- |
 | Linux, X11 and Wayland | wezterm, ghostty, kitty, gnome-terminal (VTE), tmux |
 | macOS | wezterm, ghostty, iTerm2, Terminal.app, tmux |
-| Windows | conhost and Windows Terminal, each with cmd.exe and PowerShell, and wezterm |
+| Windows | conhost and Windows Terminal, each with cmd.exe and PowerShell, and wezterm with cmd.exe |
 
 foot runs only when a run names it. tmux runs inside wezterm.
 
+## A terminal in a web page
+
+The module `test/` of rline runs a session on ghostty-web, a terminal in a web page, in headless Chrome. ghostty-web has the API of xterm.js and the parser of Ghostty. The tests type keys as Chrome sends them, and read the screen and the cursor from the terminal. They cover typing, a line that wraps, cursor keys, history search, completion and a resize. They run in CI, on Linux only.
+
+The tests do not cover the parser of xterm.js. They also do not run rline as WebAssembly, because rline runs in Go outside the page.
+
 ## Systems
 
-The README says that Linux, macOS and Windows are supported and tested, and that the full suite, the linter and `go vet` for all three pass on each. The race detector runs clean on Linux and macOS. On Windows, everything passes except the recorded sessions, which v0.18.0 does not have there, and a person drove the editor by hand from a real console. FreeBSD 15.1, NetBSD 11.0 and OmniOS r151058 pass the whole suite. OpenBSD, Dragonfly and Solaris compile, and are not tested.
+The README says that Linux, macOS and Windows are supported and tested, and that the full suite, the linter and `go vet` for all three pass on each. The race detector runs clean on Linux and macOS. On Windows, a person drove the editor by hand from a real console. The README of v0.19.0 says that everything passes there except the recorded sessions, which do not exist yet. docs/TESTING.md of the same release describes them: on Windows, a session records the screen of a console after each step, and not the bytes. FreeBSD 15.1, NetBSD 11.0 and OmniOS r151058 pass the whole suite. OpenBSD, Dragonfly and Solaris compile, and are not tested.
 
 ## This site
 
