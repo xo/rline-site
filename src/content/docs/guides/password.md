@@ -18,6 +18,7 @@ sidebar:
 - Nothing goes into the history, and no completion, hint or highlighting runs.
 - Backspace deletes the last character, Ctrl-U clears what was typed, and Enter finishes.
 - It returns `io.EOF` when the user presses Ctrl-D on an empty line, and `rline.ErrInterrupted` when the user presses Ctrl-C. A program usually treats Ctrl-C as "do not ask again", and not as a failure.
+- On Unix, Ctrl-Z and Ctrl-\\ do not stop or end the program while it reads a password. They go into the password as characters.
 
 ## With no terminal
 

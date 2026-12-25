@@ -7,7 +7,7 @@ require (
 	github.com/creack/pty v1.1.24
 	github.com/goccy/go-yaml v1.19.2
 	github.com/peterh/liner v1.2.3
-	github.com/xo/rline v0.19.4
+	github.com/xo/rline v0.19.6
 	go.mitchellh.com/libghostty v0.0.0-20261123035439-5bbe1d0d0990
 )
 

@@ -7,7 +7,7 @@
 export const siteURL = (process.env.SITE_URL ?? "https://rline.xoxo.sh").replace(/\/*$/, "/");
 
 /** rlineVersion is the release of rline that every program of examples/ is built with. */
-export const rlineVersion = "0.19.4";
+export const rlineVersion = "0.19.6";
 
 /** modulePath is the module path of rline. */
 export const modulePath = "github.com/xo/rline";

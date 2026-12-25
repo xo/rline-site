@@ -29,7 +29,7 @@ rline gives a command line program the keys of GNU readline: the Emacs keys by d
 ## Install
 
 ```sh
-go get github.com/xo/rline@v0.19.4
+go get github.com/xo/rline@v0.19.6
 ```
 
 ## The smallest program
