@@ -16,7 +16,7 @@ search engine and read by an agent.
 | Compare and migrate | Go readline libraries compared, from chzyer/readline, from peterh/liner                                                                                             |
 | Project             | How rline is tested, for agents, about                                                                                                                              |
 
-Every page is tested with rline v0.19.0. A new release of rline changes
+Every page is tested with rline v0.19.1. A new release of rline changes
 `go.mod`, `src/lib/site.mjs`, the recordings and the pages that name the
 version, in one change.
 
@@ -25,7 +25,7 @@ version, in one change.
 - A program on a page is a folder of `examples/` that a test builds (D10).
 - A behavior on a page is a recording that `cmd/record` made (D5), with its
   transcript (D12).
-- A fact about rline comes from the documentation of rline v0.19.0 or from
+- A fact about rline comes from the documentation of rline v0.19.1 or from
   `go doc`. A fact about another library comes from its own documentation,
   with the version read.
 

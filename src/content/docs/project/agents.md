@@ -11,8 +11,8 @@ This page is for a coding agent, such as an assistant that writes Go, and for a 
 ## Facts
 
 - Module path: `github.com/xo/rline`
-- Version that the pages of this site are tested with: v0.19.0
-- Install: `go get github.com/xo/rline@v0.19.0`
+- Version that the pages of this site are tested with: v0.19.1
+- Install: `go get github.com/xo/rline@v0.19.1`
 - License: MIT
 - Go: 1.25 or later. No cgo.
 - API reference: [pkg.go.dev/github.com/xo/rline](https://pkg.go.dev/github.com/xo/rline)

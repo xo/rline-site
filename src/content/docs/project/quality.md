@@ -6,7 +6,7 @@ sidebar:
   label: How rline is tested
 ---
 
-This page says how rline is tested. It is written from three documents of rline v0.19.0: the section "How the port was checked" of the [README](https://github.com/xo/rline/blob/v0.19.0/README.md#how-the-port-was-checked), [docs/TESTING.md](https://github.com/xo/rline/blob/v0.19.0/docs/TESTING.md) and [uitest/README.md](https://github.com/xo/rline/blob/v0.19.0/uitest/README.md). It says only what they say.
+This page says how rline is tested. It is written from three documents of rline v0.19.1: the section "How the port was checked" of the [README](https://github.com/xo/rline/blob/v0.19.1/README.md#how-the-port-was-checked), [docs/TESTING.md](https://github.com/xo/rline/blob/v0.19.1/docs/TESTING.md) and [uitest/README.md](https://github.com/xo/rline/blob/v0.19.1/uitest/README.md). It says only what they say.
 
 rline is a port of [isocline](https://github.com/daanx/isocline), a line editor in C, and its commands follow GNU readline 8.3. So there are two references to check it against: the C of isocline, and readline.
 
@@ -60,8 +60,8 @@ The tests do not cover the parser of xterm.js. They also do not run rline as Web
 
 ## Systems
 
-The README says that Linux, macOS and Windows are supported and tested, and that the full suite, the linter and `go vet` for all three pass on each. The race detector runs clean on Linux and macOS. On Windows, a person drove the editor by hand from a real console. The README of v0.19.0 says that everything passes there except the recorded sessions, which do not exist yet. docs/TESTING.md of the same release describes them: on Windows, a session records the screen of a console after each step, and not the bytes. FreeBSD 15.1, NetBSD 11.0 and OmniOS r151058 pass the whole suite. OpenBSD, Dragonfly and Solaris compile, and are not tested.
+The README says that Linux, macOS and Windows are supported and tested, and that the full suite, the linter and `go vet` for all three pass on each. The race detector runs clean on Linux and macOS. On Windows, a person drove the editor by hand from a real console. The full suite passes there. A Windows console does not pass on the bytes that a program writes, so a session recorded on Windows is the screen of the console after each step, and not the bytes. FreeBSD 15.1, NetBSD 11.0 and OmniOS r151058 pass the whole suite. OpenBSD, Dragonfly and Solaris compile, and are not tested.
 
 ## This site
 
-Every program on this site is a file in [examples/](https://github.com/xo/rline-site/tree/main/examples), built by a test against rline v0.19.0. Every recording was made by a program from a script, and a browser test plays each one and compares its last screen with its transcript.
+Every program on this site is a file in [examples/](https://github.com/xo/rline-site/tree/main/examples), built by a test against rline v0.19.1. Every recording was made by a program from a script, and a browser test plays each one and compares its last screen with its transcript.

@@ -47,8 +47,7 @@ The page `src/content/docs/guides/windows.md` has no recording. The recorder
 runs on Linux in a terminal of libghostty-vt, and cannot show `cmd.exe` or
 PowerShell. rline itself records the screen of a Windows console after each
 step (its D135), and v0.19.0 has that. A maintainer decides whether the
-site shows a picture of it. The README of rline v0.19.0 still says that
-Windows has no recorded sessions.
+site shows a picture of it.
 
 ## W5. A smaller live demo
 
@@ -80,7 +79,6 @@ Found when the site moved to rline v0.19.0 on 2026-12-12, and done on
 2026-12-25. `src/content/docs/project/quality.md` is written from the three
 documents of v0.19.0, and links to them at that tag. In
 `src/content/docs/compare/index.md`, only the version and the date of the
-column of rline changed. The README of v0.19.0 still says that Windows has no
-recorded sessions, and `docs/TESTING.md` of the same release describes them.
-The page gives both. The main branch of rline corrects the README, so when
-the site moves to the next release, change that paragraph.
+column of rline changed. The README of v0.19.0 said that Windows has no
+recorded sessions. The README of v0.19.1 corrects that, and the page follows
+it since the site moved to v0.19.1 on 2026-12-25.
