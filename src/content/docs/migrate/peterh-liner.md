@@ -6,7 +6,7 @@ sidebar:
   label: From peterh/liner
 ---
 
-This page moves a small prompt from [peterh/liner](https://github.com/peterh/liner) v1.2.3 to rline v0.19.1. Both programs are in the repository of this site, and both compile. The prompt completes three commands, keeps a history file, gives up a line on Ctrl-C, and ends on Ctrl-D.
+This page moves a small prompt from [peterh/liner](https://github.com/peterh/liner) v1.2.3 to rline v0.19.2. Both programs are in the repository of this site, and both compile. The prompt completes three commands, keeps a history file, gives up a line on Ctrl-C, and ends on Ctrl-D.
 
 ## Before
 

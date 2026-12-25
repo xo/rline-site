@@ -18,7 +18,7 @@ Each project was read at the version in the table: rline on 2026-12-25, and the 
 
 | | rline | chzyer/readline | ergochat/readline | peterh/liner | reeflective/readline |
 | --- | --- | --- | --- | --- | --- |
-| Version read | v0.19.1 | v1.5.1 (2022-07-15) | v0.1.3 (2024-09-09) | v1.2.3 (2026-10-08) | v1.3.0 (2026-07-05) |
+| Version read | v0.19.2 | v1.5.1 (2022-07-15) | v0.1.3 (2024-09-09) | v1.2.3 (2026-10-08) | v1.3.0 (2026-07-05) |
 | License | MIT | MIT | MIT | X11 in the README, MIT on GitHub | Apache-2.0 in the license file, BSD-3 on a badge |
 | Ctrl-C | `ErrInterrupted` | `ErrInterrupt` | `ErrInterrupt`, with an empty line | `ErrPromptAborted`, after `SetCtrlCAborts(true)` | `ErrInterrupt` |
 | Ctrl-D on an empty line | `io.EOF` | `io.EOF` | not documented | `io.EOF` | `io.EOF` |
