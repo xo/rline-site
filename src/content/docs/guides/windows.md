@@ -14,7 +14,7 @@ GOOS=windows GOARCH=amd64 go build -o hello.exe ./hello
 
 ## What works, and where
 
-The README of rline v0.19.3 says:
+The README of rline v0.19.4 says:
 
 - The editor works in `cmd.exe`, Windows PowerShell 5.1 and pwsh, under the classic console host.
 - rline is tested on Windows 11, and nothing older.

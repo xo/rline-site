@@ -6,7 +6,7 @@ sidebar:
   label: How rline is tested
 ---
 
-This page says how rline is tested. It is written from three documents of rline v0.19.3: the section "How the port was checked" of the [README](https://github.com/xo/rline/blob/v0.19.3/README.md#how-the-port-was-checked), [docs/TESTING.md](https://github.com/xo/rline/blob/v0.19.3/docs/TESTING.md) and [uitest/README.md](https://github.com/xo/rline/blob/v0.19.3/uitest/README.md). It says only what they say.
+This page says how rline is tested. It is written from three documents of rline v0.19.4: the section "How the port was checked" of the [README](https://github.com/xo/rline/blob/v0.19.4/README.md#how-the-port-was-checked), [docs/TESTING.md](https://github.com/xo/rline/blob/v0.19.4/docs/TESTING.md) and [uitest/README.md](https://github.com/xo/rline/blob/v0.19.4/uitest/README.md). It says only what they say.
 
 rline is a port of [isocline](https://github.com/daanx/isocline), a line editor in C, and its commands follow GNU readline 8.3. So there are two references to check it against: the C of isocline, and readline.
 
@@ -64,4 +64,4 @@ The README says that Linux, macOS and Windows are supported and tested, and that
 
 ## This site
 
-Every program on this site is a file in [examples/](https://github.com/xo/rline-site/tree/main/examples), built by a test against rline v0.19.3. Every recording was made by a program from a script, and a browser test plays each one and compares its last screen with its transcript.
+Every program on this site is a file in [examples/](https://github.com/xo/rline-site/tree/main/examples), built by a test against rline v0.19.4. Every recording was made by a program from a script, and a browser test plays each one and compares its last screen with its transcript.
