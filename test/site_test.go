@@ -179,6 +179,11 @@ func testDemo(t *testing.T, p *tab) {
 		t.Fatal(err)
 	}
 	p.waitFor("the demo runs", 60*time.Second, `window.rlDemo && rlDemo.state === "running" && rlDemo.screen().includes("sql>")`)
+	// The terminal draws its own cursor, so the browser must not draw one too
+	// in the element that has the focus.
+	if got := eval[string](p, `getComputedStyle(document.activeElement).caretColor`); got != "rgba(0, 0, 0, 0)" {
+		t.Errorf("the browser draws its cursor over the terminal in the color %s, want a transparent one", got)
+	}
 	if err := chromedp.Do(p.ctx, chromedp.KeyEvent("sel\tname from users\rwhere id = 1;\r")); err != nil {
 		t.Fatal(err)
 	}

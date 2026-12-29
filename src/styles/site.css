@@ -126,6 +126,13 @@
   background: var(--rl-cast-background);
 }
 
+/* ghostty-web makes the element of the terminal editable, so that it gets the
+   keys. The terminal draws its own cursor, and the browser must not draw one
+   too, at the top left. */
+.rl-cast__term {
+  caret-color: transparent;
+}
+
 .rl-cast__screen [role="img"] {
   outline: none;
 }
