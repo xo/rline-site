@@ -19,6 +19,7 @@ sidebar:
 - Backspace deletes the last character, Ctrl-U clears what was typed, and Enter finishes.
 - It returns `io.EOF` when the user presses Ctrl-D on an empty line, and `rline.ErrInterrupted` when the user presses Ctrl-C. A program usually treats Ctrl-C as "do not ask again", and not as a failure.
 - On Unix, Ctrl-Z and Ctrl-\\ do not stop or end the program while it reads a password. They go into the password as characters.
+- On Unix, a signal from another program puts the echo back on before it ends the program. A program with its own handler gets that signal twice, during `Password` and during `ReadLine`. The option `rline.WithHandledSignals` names the signals that the program handles, and each of those comes once. The program must then call `p.Close` before it ends on one.
 
 ## With no terminal
 
